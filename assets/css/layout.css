@@ -69,11 +69,34 @@ a.fb:hover {
   color: #10b981;
 }
 
-.gotopbtn {
+.scroll-fab {
   position: fixed;
-  height: 50px;
-  bottom: 50px;
+  z-index: 1040;
   right: 30px;
+  bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scroll-fab .godownbtn,
+.scroll-fab .gotopbtn {
+  position: static;
+  display: inline-flex;
+  height: 50px;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+  pointer-events: auto;
+}
+
+.scroll-fab .godownbtn.is-hidden,
+.scroll-fab .gotopbtn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+  margin: 0;
 }
 
 .bi-copy {
@@ -99,11 +122,13 @@ footer {
   color: #000000;
 }
 
-[data-bs-theme="light"] .gotopbtn i {
+[data-bs-theme="light"] .gotopbtn i,
+[data-bs-theme="light"] .godownbtn i {
   color: #000000;
 }
 
-[data-bs-theme="dark"] .gotopbtn i {
+[data-bs-theme="dark"] .gotopbtn i,
+[data-bs-theme="dark"] .godownbtn i {
   color: #ffffff;
 }
 

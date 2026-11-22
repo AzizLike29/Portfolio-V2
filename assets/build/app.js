@@ -497,30 +497,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 
-// Kode untuk gotopbtn tidak diubah
 document.addEventListener("DOMContentLoaded", function () {
-  var goTopBtn = document.querySelector(".gotopbtn");
+  const scrollDownBtn = document.querySelector("#scrollDownBtn, .godownbtn");
+  const scrollTopBtn = document.querySelector("#scrollTopBtn, .gotopbtn");
+  const sections = Array.from(document.querySelectorAll("section[id]"));
+  const SCROLL_THRESHOLD = 100;
+  const SECTION_OFFSET = 88;
 
-  window.addEventListener("scroll", function () {
-    if (window.scrollY > 100) {
-      goTopBtn.style.opacity = "1";
-    } else {
-      goTopBtn.style.opacity = "0";
-    }
-  });
-  goTopBtn.addEventListener("click", function (event) {
-    event.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
+  function nextSection() {
+    const marker = window.scrollY + SECTION_OFFSET + 8;
+    return sections.find((section) => section.offsetTop > marker) || null;
+  }
+
+  function setBtnVisible(btn, visible) {
+    if (!btn) return;
+    btn.classList.toggle("is-hidden", !visible);
+    btn.style.opacity = visible ? "1" : "0";
+  }
+
+  function updateScrollButtons() {
+    setBtnVisible(scrollDownBtn, Boolean(nextSection()));
+    setBtnVisible(scrollTopBtn, window.scrollY > SCROLL_THRESHOLD);
+  }
+
+  if (scrollDownBtn || scrollTopBtn) {
+    updateScrollButtons();
+    window.addEventListener("scroll", updateScrollButtons, { passive: true });
+  }
+
+  if (scrollDownBtn) {
+    scrollDownBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      const target = nextSection();
+      if (!target) return;
+      const top = Math.max(0, target.offsetTop - SECTION_OFFSET);
+      window.scrollTo({ top, behavior: "smooth" });
     });
-  });
+  }
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   // Tooltips
   const tooltipTriggerList = document.querySelectorAll(
     '[data-bs-toggle="tooltip"]'
   );
-  const tooltipList = [...tooltipTriggerList].map(
+  [...tooltipTriggerList].forEach(
     (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl)
   );
 
