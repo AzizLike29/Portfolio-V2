@@ -1207,31 +1207,33 @@ h2.contact:hover::before {
   margin: 2;
 }
 
-span.txt {
+.contact-intro .txt {
+  display: block;
   color: #111827;
-  font-size: 1.875rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
   font-style: normal;
   font-family: "Poppins", sans-serif;
   font-weight: 400;
   line-height: normal;
+  margin-bottom: 0.5rem;
 }
 
-.content-txt {
+.contact-intro .content-txt {
   color: #111827;
-  font-family: Basic;
-  font-size: 5.625rem;
+  font-family: "Basic", sans-serif;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
   font-style: normal;
   font-weight: 400;
-  line-height: 6.875rem;
+  line-height: 1.15;
 }
 
-.hear {
+.contact-intro .hear {
   color: #6b7280;
-  font-family: Basic;
-  font-size: 5.625rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 6.875rem;
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  line-height: inherit;
 }
 
 .form-control {
@@ -1300,13 +1302,13 @@ input.btn-contact:not(:hover) {
   transition-delay: 0.1s;
 }
 
-[data-bs-theme="dark"] span.content-txt,
-[data-bs-theme="dark"] span.txt {
+[data-bs-theme="dark"] .contact-intro .content-txt,
+[data-bs-theme="dark"] .contact-intro .txt {
   color: #ffffff;
 }
 
-[data-bs-theme="light"] span.content-txt,
-[data-bs-theme="light"] span.txt {
+[data-bs-theme="light"] .contact-intro .content-txt,
+[data-bs-theme="light"] .contact-intro .txt {
   color: #111827;
 }
 
@@ -1348,6 +1350,10 @@ p.contact {
   color: #1f2937;
 }
 
-[data-bs-theme="dark"] span.hear {
+[data-bs-theme="dark"] .contact-intro .hear {
   color: #10b981;
+}
+
+[data-bs-theme="light"] .contact-intro .hear {
+  color: #6b7280;
 }
